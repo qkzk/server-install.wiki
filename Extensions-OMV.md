@@ -1,7 +1,7 @@
 #Extension OMV
 
 ##OMV Etras 3	
-activer les extensions de (OMV Extras 3)[http://omv-extras.org/joomla/index.php/guides] **INSTALLATION**
+activer les extensions de [OMV Extras 3](http://omv-extras.org/joomla/index.php/guides) **INSTALLATION**
 ##Clients Torrent :
 **Deluge**
    - créer un dossier torrent dans /media/azeaerzer  
