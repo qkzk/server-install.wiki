@@ -7,7 +7,7 @@ If you want to run a command, process or whatever via SSH directly and move it t
 
 Installation
 
-`\# apt-get install screen`
+`# apt-get install screen`
 
 Usage
 
