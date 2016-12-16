@@ -20,3 +20,47 @@
 
 ## Installation (si le raid est retenu...)
 **to do**
+
+
+## recherche d'info
+> I'm discovering NAS & OMV 3 as i'm setting up a HP proliant g1610t server.
+
+> Currently most of my media files are on my main windows computer :
+> 	windows : 4to normal drive for videos, formated NTFS. Half way full. Other drives won't move.
+> 	Gen8 server : ssd for system, 1x 3to NAS drive (formated ext4). Both are almost empty.
+
+> I'd like to buy other drives, 3 or 4tos and add them to the Gen8, restart setup if necessary.
+> Ideally, I'd like to have :
+> Gen8 : ssd for system, 3x 3to NAS drive, 1x 4to normal drive.
+
+> On this server I'll run :
+> OMV 3 + deluge, MotionEye (or ZoneMinder, but motioneye fits better with my raspberry pi cameras and doesn't require apache2), personal webserver (wordpress, display scripts for IoT stuff) and some backup solutions for my work.
+
+> the disk usage would be :
+> * media (movies, music) : 3 to - expanding...
+> * data backup (work, pictures, misc, isos etc.) : 1 to
+> * system backups : 1 to
+> * motion (camera files) : 1 to
+> * website : 1 gb
+
+
+> I have a TON of questions, but mostly :
+
+> * what kind of FS / raid / snapshot should I use ? 
+> 	should i separate the motion files (a lot of writes) from the media/backup files (very few writes & reads)?
+> * how do I safelly transfer my 3to of movies if I plan to reuse the same 4to drive in the final setup ? 
+> 	Is it even possible whithout using another drive ?
+> 	Can I : create a pool/raid/whatever, copy the media files, add the 4to drive to the pool ?
+
+
+\####################################################################
+
+ANSWER FROM DIEGO
+
+> I'd go for ext4 filesystem over mdadm raid.
+
+> mdadm allows creating "degraded" arrays, so you can build a raid 5 volume with just two drives (check "missing" parameter in mdadm man page), copy data from ntfs drive to it, and then wipe ntfs disk and then add it to the array . Later on you could add another drive to the array to expand it and then grow the ext4 filesystem in it.
+
+> There's another option: ZFS. Pools, deduplication, snapshots... More complex for a begginer (IMHO) and quite RAM-hungry. 8 GB bare minimum and 16 GB recommended.
+
+\########################################################################
