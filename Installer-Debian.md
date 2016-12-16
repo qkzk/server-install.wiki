@@ -14,7 +14,7 @@
 
 setup manuel de la TZ europe paris
 
-rebooter si nécessaire
+rebooter si nécessaire  
 7. SSH - pour accélérer l'install, enable root ssh 
 > to enable SSH login for a root user on Debian Linux system you need to first configure SSH server. 
 > 		nano /etc/ssh/sshd_config  
