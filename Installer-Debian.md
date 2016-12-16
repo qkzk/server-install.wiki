@@ -16,18 +16,30 @@ setup manuel de la TZ europe paris
 
 rebooter si nécessaire
 7. SSH - pour accélérer l'install, enable root ssh
+
 > to enable SSH login for a root user on Debian Linux system you need to first configure SSH server. 
+
 > 		nano /etc/ssh/sshd_config 
+
 > 			and change the following line:
+
 > 				FROM:
+
 > 				PermitRootLogin without-password
+
 > 				TO:
+
 > 				PermitRootLogin yes
+
 > 			Once you made the above change restart your SSH server:
+
 > 		/etc/init.d/ssh restart
+
 > 				[ ok ] Restarting ssh (via systemctl): ssh.service.
 8. upgrade et installation de git
 
-`	apt-get update`
-	`apt-get upgrade`
-	`apt-get install git`
+`apt-get update`
+
+`apt-get upgrade`
+
+`apt-get install git`
