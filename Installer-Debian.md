@@ -26,7 +26,7 @@ rebooter si nécessaire
 > 			Once you made the above change restart your SSH server:  
 > 		/etc/init.d/ssh restart  
 > 				[ ok ] Restarting ssh (via systemctl): ssh.service.
-  
+
 8. upgrade et installation de git  
 `apt-get update`  
 `apt-get upgrade`  
