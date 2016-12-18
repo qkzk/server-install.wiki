@@ -8,11 +8,13 @@
 
 _On sent déjà la talent de l'auteur_
 
-site live : accès ftp, dl tout le site
-site live : phpmyadmin exporter la bdd wp
+**site live** 
+* accès ftp, dl tout le site
+* phpmyadmin exporter la bdd wp
 
-localhost : debian jessie avec apache2 (todo : nginx)
-localhost : server ftp simple (vsftpd) s'il n'y en a pas
+**localhost**
+* debian jessie avec apache2 (todo : nginx)
+* server ftp simple (vsftpd) s'il n'y en a pas
 
 ### vsftpd
     # apt-get install vsftpd  
@@ -30,7 +32,7 @@ en ftp, créer un dossier dans l'home de l'user, copier le site, donner les droi
     sudo mv /home/user/site /var/www/site  
     sudo chown -R www-data /var/www/site
 
-##Configurer Apache2
+## Configurer Apache2
     # apt-get install wordpress curl apache2 mysql-server
 Créer le mdp root de mysql
 
@@ -118,6 +120,24 @@ If you need support for MySQL in PHP, then you must install the php5-mysql packa
     sudo apt-get install php5-mysql
     sudo systemctl restart apache2
 
+### Diriger correctement le site
+
+Une fois ces éléments obtenus vous allez modifier le fichier `wp-config.php` à la racine de votre site en insérant les éléments vus précédemment. Vous aurez à nouveau besoin de vous connecter en FTP en utilisant un éditeur de texte.
+
+    // ** Réglages MySQL - Votre hébergeur doit vous fournir ces informations. ** //  
+    /** Nom de la base de données de WordPress. */  
+    define('DB_NAME', 'labdd');  
+
+    /** Utilisateur de la base de données MySQL. */  
+    define('DB_USER', 'root');  
+
+    /** Mot de passe de la base de données MySQL. */  
+    define('DB_PASSWORD', 'password-root-sql');  
+
+    /** Adresse de l'hébergement MySQL. */  
+    define('DB_HOST', 'localhost');  
+
+_Attention chez **free** ces infos sont différentes, à tester, cf fichiers récupérés_
 ## phpMyAdmin
 
 ### Installer phpMyAdmin
@@ -148,4 +168,14 @@ You can force phpMyAdmin to use SSL in the phpMyAdmin configuration file `/etc/p
 
     /etc/phpmyadmin/config.inc.php  
     $cfg['ForceSSL'] = 'true';
+
+## Changer automatiquement les URL wordpress (certainement pas les locales définies comme un porc)
+
+[tuto repris en entier](https://www.gregoirenoyelle.com/wordpress-migrer-site-script-interconnect-search-replace/)
+
+Le script à déplacer [/it](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)
+
+Penser à lui donner les droits `chown -R www-data /migrer `
+
+## Tester abondamment...
 
