@@ -22,7 +22,7 @@ _On sent déjà le talent de l'auteur_
 
 **localhost**
 * debian jessie avec apache2 (todo : nginx)
-* server ftp simple (vsftpd) 
+* server ftp simple (par exemple [vsftpd](https://github.com/qkzk/server-install/wiki/Linux-HowTo-and-Tips#un-serveur-ftp-tr%C3%A8s-simple--vsftpd)) 
 
 ## Copier le site sur `localhost`
 
