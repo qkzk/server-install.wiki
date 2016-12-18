@@ -6,6 +6,7 @@
     * [[Installer Debian|Installer-Debian]]  
     * [[Installer OpenMediaVault|OpenMediaVault]]  
     * [[Installer MotionEye|MotionEye]]  
+    * [[Migrer un site live vers un site hébergé localement : très incomplet !! |Wordpress-:-localhost]]
 * [[Configurer|]]  
     * [[Shares|shares]]  
     * [[Backups|Backups]]  
