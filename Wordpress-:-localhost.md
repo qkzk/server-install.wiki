@@ -1,5 +1,13 @@
 # Migrer Wordpress vers un localhost
 
+## todo
+* nom de domaine pour pouvoir y accéder depuis l'extérieur
+* ouvrir à l'extérieur redirection des ports etc.
+* version **live** : intégrer le site au serveur existant dans omv... pour l'instant il faut apache2 et omv, motioneye etc. tournent sur **ngnix**  
+    1. localement
+    1. ouvrir à l'extérieur
+* backup auto du live, synchroniser (ouais ouais)
+
 ## Présentation
 
 Migrer [Un site WP live](http://trucmuch.org) vers [le même site administré localement](192.168.x.x/truchmuch).
