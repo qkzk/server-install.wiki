@@ -177,5 +177,10 @@ Le script à déplacer [/it](https://interconnectit.com/products/search-and-repl
 
 Penser à lui donner les droits `chown -R www-data /migrer `
 
-## Tester abondamment...
+> Semble inutile
+> ## Changer les URL tapées à la main des trucs hébergés localement...
+
+> Si certaines URL redirigent vers des hébergement locaux (par exemple fichiers trop gros pour l'upload classique de wordpress) il faut aussi rediriger les url
+
+## Problème : tous les liens redirigent vers le site d'origine... et donc on ne peut pas se logguer.
 
