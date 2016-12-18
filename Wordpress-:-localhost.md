@@ -1,0 +1,151 @@
+# Migrer Wordpress vers un localhost
+
+## Présentation
+
+[Un site WP live](http://trucmuch.org) > [le meme site hébergé localement](192.168.x.x/truchmuch)
+
+##Pré requis
+
+_On sent déjà la talent de l'auteur_
+
+site live : accès ftp, dl tout le site
+site live : phpmyadmin exporter la bdd wp
+
+localhost : debian jessie avec apache2 (todo : nginx)
+localhost : server ftp simple (vsftpd) s'il n'y en a pas
+
+### vsftpd
+    # apt-get install vsftpd  
+    # nano /etc/vsftpd.conf
+
+changer :
+
+    # Uncomment this to enable any form of FTP write command.  
+    write_enable=YES
+
+## Copier le site sur `localhost`
+
+en ftp, créer un dossier dans l'home de l'user, copier le site, donner les droits à apache2
+
+    sudo mv /home/user/site /var/www/site  
+    sudo chown -R www-data /var/www/site
+
+##Configurer Apache2
+    # apt-get install wordpress curl apache2 mysql-server
+Créer le mdp root de mysql
+
+Créer le site
+
+    # nano /etc/apache2/sites-available/wp.conf
+
+Ajouter :
+
+        Alias /wp/wp-content /var/lib/wordpress/wp-content
+        Alias /wp /usr/share/wordpress
+        <Directory /usr/share/wordpress>
+            Options FollowSymLinks
+            AllowOverride Limit Options FileInfo
+            DirectoryIndex index.php
+            Require all granted
+        </Directory>
+        <Directory /var/lib/wordpress/wp-content>
+            Options FollowSymLinks
+            Require all granted
+        </Directory>
+
+Activer le site
+
+    # a2ensite wp
+
+Relance apache2
+
+    # service apache2 reload
+
+Option ici : [keepalive](https://www.svennd.be/keepalive-on-or-off-apache-tuning/)
+
+> _Edit the main Apache configuration file and turn off the KeepAlive setting:_
+
+>     /etc/apache2/apache2.conf
+
+>     KeepAlive Off
+
+## MySQL
+
+
+
+### Install MySQL
+
+     sudo apt-get install mysql-server
+
+ Input a secure password when prompted by the installation.
+
+_à tester_
+
+>  Run mysql_secure_installation to remove the test database and any extraneous user permissions added during the initial installation process:
+
+>     sudo mysql_secure_installation
+> It is recommended that you select yes (y) for all questions. If you already have a secure root password, you do not need to change it.
+
+### Set Up a MySQL Database    
+Next, you can create a database and grant your users permissions to use databases.
+
+1. Log in to MySQL:
+
+         # mysql -u root -p
+
+1. Enter MySQL’s root password when prompted.
+Create a database and grant your users permissions on it. Change the database name (`webdata`) and username (`username`). Change the password (`password`):
+
+        create database webdata;    
+        grant all on webdata.* to 'username' identified by 'password';    
+        quit
+
+## PHP
+
+### Installer PHP
+
+    # apt-get install php5 php-pear
+
+### Logs
+
+Create the log directory for PHP and give the Apache user ownership:
+
+    sudo mkdir /var/log/php  
+    sudo chown www-data /var/log/php  
+
+If you need support for MySQL in PHP, then you must install the php5-mysql package:
+
+    sudo apt-get install php5-mysql
+    sudo systemctl restart apache2
+
+## phpMyAdmin
+
+### Installer phpMyAdmin
+
+    sudo apt-get install phpmyadmin
+
+choisir apache2 (à tester nginx), puis db-configcommon : yes
+
+For each virtual host that you would like to give access to your PHPMyAdmin installation, create a symbolic link from the document root to the phpMyAdmin installation location (`/usr/share/phpmyadmin`):
+
+    cd /var/www/html/example.org/public_html  
+    sudo ln -s /usr/share/phpmyadmin
+
+This will create a symbolic link named phpmyadmin in your document root.
+
+
+### Securing phpMyAdmin
+**.htaccess File**
+Secure your phpMyAdmin directory using an `.htaccess` file that only allows specified IP addresses to access it. You can do this by creating an `.htaccess` file in your phpmyadmin directory. Substitute the proper paths and IP addresses for your particular configuration:
+
+    nano /var/www/html/example.org/public_html/phpmyadmin/.htaccess
+
+    order allow,deny  
+    allow from 12.34.56.78
+
+### Force SSL
+You can force phpMyAdmin to use SSL in the phpMyAdmin configuration file `/etc/phpmyadmin/config.inc.php` by adding the following lines under the `Server(s) configuration` section:
+
+    /etc/phpmyadmin/config.inc.php  
+    $cfg['ForceSSL'] = 'true';
+
