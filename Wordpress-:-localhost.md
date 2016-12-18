@@ -24,15 +24,6 @@ _On sent déjà le talent de l'auteur_
 * debian jessie avec apache2 (todo : nginx)
 * server ftp simple (vsftpd) 
 
-### Un serveur ftp très simple : vsftpd
-    # apt-get install vsftpd  
-    # nano /etc/vsftpd.conf
-
-changer :
-
-    # Uncomment this to enable any form of FTP write command.  
-    write_enable=YES
-
 ## Copier le site sur `localhost`
 
 en ftp, créer un dossier dans l'home de l'user, copier le site, donner les droits à apache2
