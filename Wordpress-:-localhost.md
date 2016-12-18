@@ -182,5 +182,24 @@ Penser à lui donner les droits `chown -R www-data /migrer `
 
 > Si certaines URL redirigent vers des hébergement locaux (par exemple fichiers trop gros pour l'upload classique de wordpress) il faut aussi rediriger les url
 
-## Problème : tous les liens redirigent vers le site d'origine... et donc on ne peut pas se logguer.
+## Problème : tous les liens redirigent vers le site d'origine... 
+
+En cas d’erreur
+Contrôler l’URL qui a été remplacée
+
+Directement dans la base de données (phpMyAdmin), il est possible de voir ce que l’on a mis à jour. L’URL principale du site se trouve dans la table d’options. Dans mon cas, elle s’appelle 1404gregoiretheme_options. Par défaut c’est wp_options. Tout dépends du préfixe que vous avez utilisez.
+
+modifier : `siteurl` et `home`
+
+Et là tout devrait marcher.
+
+A tester néanmoins.
+
+## Sources
+
+* [wiki debian wordpress](https://wiki.debian.org/WordPress)
+* [gregoirenoyelle](https://www.gregoirenoyelle.com/wordpress-migrer-son-site-local-vers-le-serveur-en-ligne/)  
+* [Linode LAMP on Jessie](https://www.linode.com/docs/websites/lamp/lamp-on-debian-8-jessie/)  
+* [Linode phpMyAdmin on Jessie](https://www.linode.com/docs/databases/mysql/install-and-configure-phpmyadmin-on-debian-8)  
+* [InterConnectIt](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)  
 
