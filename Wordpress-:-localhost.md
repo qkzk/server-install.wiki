@@ -2,21 +2,21 @@
 
 ## Présentation
 
-[Un site WP live](http://trucmuch.org) > [le meme site hébergé localement](192.168.x.x/truchmuch)
+Migrer [Un site WP live](http://trucmuch.org) vers [le même site administré localement](192.168.x.x/truchmuch).
 
 ##Pré requis
 
-_On sent déjà la talent de l'auteur_
+_On sent déjà le talent de l'auteur_
 
 **site live** 
-* accès ftp, dl tout le site
-* phpmyadmin exporter la bdd wp
+* accès ftp, backup tout le site
+* phpmyadmin, exporter la bdd wp
 
 **localhost**
 * debian jessie avec apache2 (todo : nginx)
-* server ftp simple (vsftpd) s'il n'y en a pas
+* server ftp simple (vsftpd) 
 
-### vsftpd
+### Un serveur ftp très simple : vsftpd
     # apt-get install vsftpd  
     # nano /etc/vsftpd.conf
 
