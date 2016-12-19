@@ -11,7 +11,7 @@
     * [[Shares|shares]]  
     * [[Backups|Backups]]  
     * [[VPN|VPN]]  
-* [[Extensions|]]
+* [[Extensions|Extension]]
     * [[Installer OMV Extras 3.0|Extensions-OMV]]
 * [[Misc|Misc]]  
     * [[Problème de boot ?|boot-debug]]  
