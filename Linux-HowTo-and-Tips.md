@@ -28,3 +28,15 @@ changer :
 
     # Uncomment this to enable any form of FTP write command.  
     write_enable=YES
+
+## désinstaller apache2
+Follow these steps to remove the apache2 service using Terminal:
+
+First stop the apache2 service if it is running with: `sudo service apache2 stop`
+Now remove and cleanup all the apache2 packages with:
+`sudo apt-get purge apache2 apache2-utils apache2.2-bin apache2-common`
+Finally, run `sudo apt-get autoremove` just in case any other cleanup in needed
+You can do the following two tests to confirm apache has been removed:
+
+`which apache2` - should return a blank line
+`sudo service apache2 start` - should return apache2: unrecognized service
