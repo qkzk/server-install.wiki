@@ -22,10 +22,13 @@ Charger l'iso de Jessie (brancher la clé usb de debian jessie)
     nginx-full  
     nginx  
     openmediavault  
-## virer complétement apache 2
+**(virer complètement apache 2)[https://github.com/qkzk/server-install/wiki/Linux-HowTo-and-Tips#d%C3%A9sinstaller-apache2]**
 
-\# l'installation se poursuit !  
-omv-initsystem   
-reboot  
-omv-firstaid  
-\#chrome : hostname (admin, openmediavault) - enable sshchrome : hostname (admin, openmediavault) - enable ssh  
+**l'installation se poursuit !**
+    omv-initsystem   
+    reboot  
+    omv-firstaid  
+Accéder au serveur dans chrome : 'hostname' 
+login : `admin` 
+pwd : `openmediavault`
+enable ssh  
