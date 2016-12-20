@@ -1,4 +1,12 @@
-# 	ZoneMinder 1.29 ####################### ABANDONNE #############################
+## Abandonné !
+Remplacé par motioneye.
+
+* motion eye utilise nginx comme omv
+* motion eye est plus joli
+* motion eye intègre mieux les caméras du raspberry
+* motion eye a moins le style voulu... pour l'instant.
+
+# 	ZoneMinder 1.29 
 
 1. apt-get install mysql-server  
 apt-get install apache2
