@@ -1,15 +1,15 @@
 # Tips
 
 ## screen
-General Information
+**General Information**
 
 If you want to run a command, process or whatever via SSH directly and move it to the background attach to it later again, screen is what you need.
 
-Installation
+**Installation**
 
 `# apt-get install screen`
 
-Usage
+**Usage**
 
 Start screen with command   
 `$ screen`  
