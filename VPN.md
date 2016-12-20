@@ -1,7 +1,7 @@
 # Etablir un client VPN vers airvpn à l'aide d'OpenVPN
 
 * installer openvpn normalemnt
-* récupérer le fichier de config depuis airvpn (après s'être loggué), le placer à la racine de l'user quentin
+* récupérer le fichier de config depuis airvpn (après s'être loggué), le placer à la racine de l'user principal
 * screen un terminal
 * `sudo openvpn airvpn.ovpn`
 * CTRL+A, D
