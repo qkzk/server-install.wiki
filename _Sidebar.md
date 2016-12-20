@@ -15,7 +15,7 @@
     * [[Installer OMV Extras|OMV-Extras]]
     * [[Plugin Deluge|Plugin-Deluge]]
     * [[Plugin nginx|https://github.com/qkzk/server-install/wiki/Wordpress-over-OMV-3.0-%26-nginx-plugin#installer-le-plugin-domv-extras-cf-installation-omv-extras--nginx]]
-    * [[Plugin mysql|]]
+    * [[Plugin mysql|https://github.com/qkzk/server-install/wiki/Wordpress-over-OMV-3.0-%26-nginx-plugin#mysql]]
 * [[Misc|Misc]]  
     * [[Problème de boot ?|boot-debug]]  
     * [[Linux HowTo and Tips|Linux-HowTo-and-Tips]]  
