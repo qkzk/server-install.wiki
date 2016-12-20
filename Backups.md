@@ -1,3 +1,5 @@
+à faire complètement : pour l'instant rien ne tourne ou presque
+
 # Backups
 
 L'idée serait de backup TOUT.
