@@ -4,6 +4,7 @@
 * nom de domaine pour pouvoir y accéder depuis l'extérieur
 * ouvrir à l'extérieur redirection des ports etc.
 * backup auto du live, synchroniser (ouais ouais)
+* tester adresse par nom
 
 ## Présentation
 
