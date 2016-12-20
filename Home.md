@@ -1,10 +1,15 @@
 Welcome to the server-install wiki!
 
 
-# objectif 
+# objectifs 
 
+## DONE !
 * NAS : omv
 * Camera setup et controle des evts
+* Wordpress tournant avec les plugins nginx et sql
+* services : ssh, ftp, smb
+
+## TODO
 * Python script qui controle l'alarme, la desactive si necessaire etc.
 * Webpage qui gere mes infos (sncf, mail, calendar, sensors locaux)
-* services : ssh, ftp, nas w/ raid, smb, media stream (flex !?!)
+* Services : nas w/ raid, media stream (flex !?!)
