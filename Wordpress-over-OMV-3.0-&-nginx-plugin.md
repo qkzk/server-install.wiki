@@ -90,38 +90,6 @@ changer l'adresse locale
 
 tester 
 
-> inutile
-> ### Set Up a MySQL Database    
-> Next, you can create a database and grant your users permissions to use databases.
-
-> 1. Log in to MySQL:
-
->          # mysql -u root -p
-
-> 1. Enter MySQL’s root password when prompted.
-> Create a database and grant your users permissions on it. Change the database name (`webdata`) and username (`username`). Change the password (`password`):
-
->         create database webdata;    
->         grant all on webdata.* to 'username' identified by 'password';    
->         quit
-
-> ## PHP
-
-> ### Installer PHP
-
->     # apt-get install php5 php-pear
-
-> ### Logs
-
-> Create the log directory for PHP and give the Apache user ownership:
-
->     sudo mkdir /var/log/php  
->     sudo chown www-data /var/log/php  
-
-> If you need support for MySQL in PHP, then you must install the php5-mysql package:
-
->     sudo apt-get install php5-mysql
->     sudo systemctl restart apache2
 
 ### Diriger correctement le site
 
@@ -141,49 +109,7 @@ Une fois ces éléments obtenus vous allez modifier le fichier `wp-config.php` �
     define('DB_HOST', 'localhost');  
 
 _Attention chez **free** ces infos sont différentes, à tester, cf fichiers récupérés_
-> ## phpMyAdmin
 
-> ### Installer phpMyAdmin
-
->     sudo apt-get install phpmyadmin
-
-> choisir apache2 (à tester nginx), puis db-configcommon : yes
-
-> For each virtual host that you would like to give access to your PHPMyAdmin installation, create a symbolic link from the document root to the phpMyAdmin installation location (`/usr/share/phpmyadmin`):
-
->     cd /var/www/html/example.org/public_html  
->     sudo ln -s /usr/share/phpmyadmin
-
-> This will create a symbolic link named phpmyadmin in your document root.
-
-
-> ### Securing phpMyAdmin
-> **.htaccess File**
-> Secure your phpMyAdmin directory using an `.htaccess` file that only allows specified IP addresses to access it. You can do this by creating an `.htaccess` file in your phpmyadmin directory. Substitute the proper paths and IP addresses for your particular configuration:
-
->     nano /var/www/html/example.org/public_html/phpmyadmin/.htaccess
-
->     order allow,deny  
->     allow from 12.34.56.78
-
-> ### Force SSL
-> You can force phpMyAdmin to use SSL in the phpMyAdmin configuration file `/etc/phpmyadmin/config.inc.php` by adding the following lines under the `Server(s) configuration` section:
-
->     /etc/phpmyadmin/config.inc.php  
->     $cfg['ForceSSL'] = 'true';
-
-> ## Changer automatiquement les URL wordpress (certainement pas les locales définies comme un porc)
-
-> [tuto repris en entier](https://www.gregoirenoyelle.com/wordpress-migrer-site-script-interconnect-search-replace/)
-
-> Le script à déplacer [/it](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)
-
-> Penser à lui donner les droits `chown -R www-data /migrer `
-
-> Semble inutile
-> ## Changer les URL tapées à la main des trucs hébergés localement...
-
-> Si certaines URL redirigent vers des hébergement locaux (par exemple fichiers trop gros pour l'upload classique de wordpress) il faut aussi rediriger les url
 
 ## Problème : tous les liens redirigent vers le site d'origine... 
 
