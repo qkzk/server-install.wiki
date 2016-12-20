@@ -6,7 +6,7 @@
     * [[Installer Debian|Installer-Debian]]  
     * [[Installer OpenMediaVault 3.0|OpenMediaVault]]  
     * [[Installer MotionEye|MotionEye]]  
-    * [[Migrer un site live vers un site hébergé localement : très incomplet !! |Wordpress-:-localhost]]
+    * [[Migrer Wordpress vers OMV+nginx+sql|Wordpress-over-OMV-3.0-&-nginx-plugin]]
 * [[Configurer|]]  
     * [[Shares|shares]]  
     * [[Backups|Backups]]  
@@ -17,3 +17,4 @@
     * [[Problème de boot ?|boot-debug]]  
     * [[Linux HowTo and Tips|Linux-HowTo-and-Tips]]  
     * [[ZoneMinder|ZoneMinder]]  
+    * [[Migrer Wordpress vers LAMP |Wordpress-:-localhost]]
