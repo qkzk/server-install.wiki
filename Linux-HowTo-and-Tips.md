@@ -21,6 +21,8 @@ Once you reconnect via SSH and want to reconnect to your screen, simply type in 
 
 
 ## Un serveur ftp très simple : **vsftpd**
+
+**Inutile dans OMV qui en contient déjà un**
     # apt-get install vsftpd  
     # nano /etc/vsftpd.conf
 
