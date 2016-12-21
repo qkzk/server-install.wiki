@@ -10,17 +10,23 @@
 
 
 ## Solutions retenues 
-1.    -	mdadm raid 5 ; ext4 fs ; 10to = data (media, backup, perso mirror)  
-     - disque 4to = zoneminder/motion,
+- mdadm raid 5 ; ext4 fs ; 10to = data (media, backup, perso mirror)  
+- disque 4to = zoneminder/motion (plus tard)
 
+## Installation (si le raid est retenu...)
+1. S'il existe déjà une partition sur un des disques, l'enlever avec **dparted** (enlever la clé de grub, booter sur dparted).
+1. Dans OMV, **gestion du raid**, créer, choisir tous les disques, lancer, laisser tourner ~600 minutes pour 4 x 3to.
+1. Bug : impossible de se logguer en admin dans omv : `sudo omv-firstaid`. Reset les counters de fail log, reset le mdp
+1. Créer le systeme de fichier sur le raid
+
+## Solutions envisagées et rejetées
 2. 	mdadm raid 5 ; ext4 fs ; 1 pool : zm/motion, data  
 1.      pas de raid    
     * possible avec 3 disques durs seulement
     * ne demande pas config spéciale, seulement des [liens symboliques](http://forum.openmediavault.org/index.php/Thread/7529-How-to-share-your-data-across-Drives-with-symlinks-and-no-pooling/)
-
-## Installation (si le raid est retenu...)
-**to do**
-
+1.  ZFS & raid Z : 8go ram minimum. Avantages : pool, deduplication, snapshot
+1. BTRFS (sorte de raid intégré directement) : compliqué, bcp moins de support car plus récent
+1. ? demande souvent bcp  de ram
 
 ## recherche d'info
 > I'm discovering NAS & OMV 3 as i'm setting up a HP proliant g1610t server.
