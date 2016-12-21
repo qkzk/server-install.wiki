@@ -8,7 +8,7 @@
 
 ## Présentation
 
-Migrer [Un site WP live](http://trucmuch.org) vers [le même site administré localement](192.168.x.x:customport).
+Migrer Un site WP live (http://trucmuch.org) vers le même site hébergé localement (http://192.168.x.x:customport).
 
 ##Pré requis
 
