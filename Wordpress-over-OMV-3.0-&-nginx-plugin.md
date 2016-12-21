@@ -111,6 +111,13 @@ Une fois ces éléments obtenus vous allez modifier le fichier `wp-config.php` �
 
 _Attention chez **free** ces infos sont différentes, à tester, cf fichiers récupérés_
 
+## Changer automatiquement les URL wordpress 
+
+[tuto repris en entier](https://www.gregoirenoyelle.com/wordpress-migrer-site-script-interconnect-search-replace/)
+
+Le script à déplacer [/it](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)
+
+Penser à lui donner les droits `chown -R www-data /migrer `
 
 ## Problème : tous les liens redirigent vers le site d'origine... 
 
@@ -125,6 +132,28 @@ Et là tout devrait marcher.
 
 A tester néanmoins.
 
+## bad gateway (nginx)
+
+When you will find 502 Bad Gateway error
+* Nginx running as proxy for Apache web server.
+* Nginx running with PHP-FPM daemon.
+* Nginx running with other services as gateway.
+* Bad buffering/timeout configuration.
+
+Before getting deep into all of this options, you must understand what does the 502 Bad Gateway error message mean. So, the error is an HTTP Status Code error and it’s happening at the gateway. What the hell is a gateway? In simple words, a gateway, is like an access point, a bridge that communicate one service with another, in this case the gateway can be a service/application that is working and receiving requests from Nginx web server.
+
+**Nginx with PHP-FPM:** same as Apache example, let’s imagine your php daemon stop working, or get’s overloaded by requests, it will not work properly and the all the php requests from nginx would not be served, so, a 502 Bad Gateway error will appear. How to fix it? Restart php-fpm daemon and check the logs.
+
+
+### Solution perso
+
+php-fpm ne prenait pas en compte la pool crée pour qkzk. Donc il ne le loadait pas. Trouvé en comparant `sudo systemctl status php5-fpm.service`
+
+1. vérifier les settings dans omv (nginx, server, pools). forcer une réécriture et relancer le server depuis omv
+1. relancer `sudo systemctl restart php5-fpm.service` et check à nouveau. On doit voir la pool (avec l'uid du disque en question) dans la liste.
+1. ???
+1. profit
+
 ## Sources
 
 * [wiki debian wordpress](https://wiki.debian.org/WordPress)
@@ -132,4 +161,4 @@ A tester néanmoins.
 * [Linode LAMP on Jessie](https://www.linode.com/docs/websites/lamp/lamp-on-debian-8-jessie/)  
 * [Linode phpMyAdmin on Jessie](https://www.linode.com/docs/databases/mysql/install-and-configure-phpmyadmin-on-debian-8)  
 * [InterConnectIt](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)  
-
+* [Scalescale : tips / nginx](https://www.scalescale.com/tips/nginx/502-bad-gateway-error-using-nginx/)
