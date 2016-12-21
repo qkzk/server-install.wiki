@@ -12,5 +12,9 @@
 * Sur le client : `# iperf -c 10.1.1.1`
 * Sur le serveur : `# iperf -s`
 
+## Exemple le 21/12/2016
+
+940 Mbits/sec = 117.5 Megabyte / sec
+
 
 
