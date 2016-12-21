@@ -134,6 +134,7 @@ A tester néanmoins.
 
 ## bad gateway (nginx)
 
+
 When you will find 502 Bad Gateway error
 * Nginx running as proxy for Apache web server.
 * Nginx running with PHP-FPM daemon.
@@ -161,4 +162,4 @@ php-fpm ne prenait pas en compte la pool crée pour qkzk. Donc il ne le loadait 
 * [Linode LAMP on Jessie](https://www.linode.com/docs/websites/lamp/lamp-on-debian-8-jessie/)  
 * [Linode phpMyAdmin on Jessie](https://www.linode.com/docs/databases/mysql/install-and-configure-phpmyadmin-on-debian-8)  
 * [InterConnectIt](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)  
-* [Scalescale : tips / nginx](https://www.scalescale.com/tips/nginx/502-bad-gateway-error-using-nginx/)
+* [Scalescale : tips / nginx](https://www.scalescale.com/tips/nginx/502-bad-gateway-error-using-nginx/) : bad gateway...
