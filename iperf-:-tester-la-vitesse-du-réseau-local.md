@@ -9,8 +9,8 @@
 
 ![iperf - diagram](https://openmaniak.com/image/iperf_labo.gif)
  
-Sur le client : `# iperf -c 10.1.1.1`
-Sur le serveur : `# iperf -s`
+* Sur le client : `# iperf -c 10.1.1.1`
+* Sur le serveur : `# iperf -s`
 
 
 
