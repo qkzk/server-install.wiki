@@ -11,6 +11,7 @@
     * [[Shares|shares]]  
     * [[Backups|Backups]]  
     * [[VPN|VPN]]  
+    * [[rsnapshot : rpi|Rsnapshot]]
 * [[Extensions|Extension]]
     * [[Installer OMV Extras|OMV-Extras]]
     * [[Plugin Deluge|Plugin-Deluge]]
