@@ -109,6 +109,8 @@ Tous les jours, à une certaine heure, les raspi vont lancer leur backup différ
 
 ### A explorer :
 [SE : backup a rpi](http://raspberrypi.stackexchange.com/questions/37842/backup-raspberry-pi-automatically-with-incremental-backups)  
+en particulier :
+**23.2.2. Mounting NFS File Systems using autofs**  
 [SE : Can a rpi be used to create a backup of itself ?](http://raspberrypi.stackexchange.com/questions/5427/can-a-raspberry-pi-be-used-to-create-a-backup-of-itself/28087#28087)
 
 
