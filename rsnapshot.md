@@ -101,8 +101,10 @@ Tous les jours, à une certaine heure, les raspi vont lancer leur backup différ
 1. `sudo systemctl start rsnapshot@daily` lancement manuel, il devrait se lancer à l'heure spécifiée.
 
 ## Sources
-[Arch Linux Wiki : rsnapshot](https://wiki.archlinux.org/index.php/Rsnapshot)
-[Linux Config : rsnapshot](https://linuxconfig.org/guide-to-rsnapshot-and-incremental-backups-on-linux)
+
+* [Arch Linux Wiki : rsnapshot](https://wiki.archlinux.org/index.php/Rsnapshot)
+* [Linux Config : rsnapshot](https://linuxconfig.org/guide-to-rsnapshot-and-incremental-backups-on-linux)
+* [redhat : mounting NFS share](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/3/html/System_Administration_Guide/s1-nfs-mount.html)
 
 
 
