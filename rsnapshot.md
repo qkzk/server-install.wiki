@@ -15,17 +15,19 @@
 
 1. `sudo apt-get update`
 1. `sudo apt-get install rsnapshot`
-1. `sudo cp /etc/rsnapshot.conf /etc/rsnapshot.conf.default`
-1. `sudo mkdir /media/backup_nas`
-1. `sudo mount ipdunas:bckp_rpi /media/backup_nas`
-1. `sudo mkdir /media/backup_nas/rpiX`
-1. `sudo umount -a`
+1. `sudo cp /etc/rsnapshot.conf /etc/rsnapshot.conf.default` pour garder la config par défaut
+1. `sudo mkdir /media/backup_nas` crée le point de montage
+1. `sudo mount ipdunas:bckp_rpi /media/backup_nas` monte le share en NFS
+1. `sudo mkdir /media/backup_nas/rpiX` pour créer le dossier de sauvegarde et tester l'écriture
+1. `sudo umount -a` On va monter automatiquement via fstab
 1. `sudo nano /etc/fstab`
 
     ajouter : 
 
     `ipdunas:bckp_rpi    /media/backup_nas   nfs    rsize=8192,wsize=8192,timeo=14,intr`
 1. `sudo nano /etc/rsnapshot.conf`
+    **attention les éléments sont séparés par des TAB, pas des espaces !**
+    sauvegarde tous les jours, l'horaire sera spécifié. Crée 7 sauvegardes, pendant 4 semaines. Et il roll dessus.
 
         ###########################
         # SNAPSHOT ROOT DIRECTORY #
@@ -64,9 +66,9 @@
         backup  /etc/           rpi1/
         backup  /usr/local/     rpi1/
 
-1. `sudo rsnapshot configtest`
-1. `sudo rsnapshot -t daily`
-1. `sudo /etc/systemd/system/rsnapshot@.service`
+1. `sudo rsnapshot configtest` test de la syntaxe
+1. `sudo rsnapshot -t daily` preview des actions
+1. `sudo /etc/systemd/system/rsnapshot@.service` pour créer le fichier de service
 
         [Unit]
         Description=rsnapshot (%I) backup
@@ -76,7 +78,7 @@
         Nice=19
         IOSchedulingClass=3
         ExecStart=/usr/bin/rsnapshot %I
-1. `sudo /etc/systemd/system/rsnapshot-daily.timer`
+1. `sudo /etc/systemd/system/rsnapshot-daily.timer` et son timer
 
         [Unit]
         Description=rsnapshot daily backup
@@ -89,9 +91,14 @@
 
         [Install]
         WantedBy=timers.target
-1. `systemctl enable rsnapshot-daily.timer`
-1. `systemctl start rsnapshot-daily.timer`
-1. `systemctl start rsnapshot@daily`
+1. `systemctl enable rsnapshot-daily.timer` l'ajouter aux services
+1. `systemctl start rsnapshot-daily.timer` le lancer
+1. `systemctl start rsnapshot@daily` lancement manuel, il devrait se lancer à l'heure spécifiée.
+
+## Sources
+[Arch Linux Wiki : rsnapshot](https://wiki.archlinux.org/index.php/Rsnapshot)
+[Linux Config : rsnapshot](https://linuxconfig.org/guide-to-rsnapshot-and-incremental-backups-on-linux)
+
 
 
 
