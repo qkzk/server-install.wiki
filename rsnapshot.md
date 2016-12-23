@@ -68,27 +68,30 @@
 1. `sudo rsnapshot -t daily`
 1. `sudo /etc/systemd/system/rsnapshot@.service`
 
-         [Unit]
-         Description=rsnapshot (%I) backup
+        [Unit]
+        Description=rsnapshot (%I) backup
 
-         [Service]
-         Type=oneshot
-         Nice=19
-         IOSchedulingClass=3
-         ExecStart=/usr/bin/rsnapshot %I
+        [Service]
+        Type=oneshot
+        Nice=19
+        IOSchedulingClass=3
+        ExecStart=/usr/bin/rsnapshot %I
 1. `sudo /etc/systemd/system/rsnapshot-daily.timer`
 
-         [Unit]
-         Description=rsnapshot daily backup
+        [Unit]
+        Description=rsnapshot daily backup
 
-         [Timer]
-         # 14:30 is the clock time when to start it
-         OnCalendar=14:30
-         Persistent=true
-         Unit=rsnapshot@daily.service
+        [Timer]
+        # 14:30 is the clock time when to start it
+        OnCalendar=14:30
+        Persistent=true
+        Unit=rsnapshot@daily.service
 
-         [Install]
-         WantedBy=timers.target
+        [Install]
+        WantedBy=timers.target
+1. `systemctl enable rsnapshot-daily.timer`
+1. `systemctl start rsnapshot-daily.timer`
+1. `systemctl start rsnapshot@daily`
 
 
 
