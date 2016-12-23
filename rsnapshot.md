@@ -1,14 +1,13 @@
-# Etablir le backup des raspberry
+# Todo :
 
-1. ajouter un share à omv
-1. NFS avec les droits pour écrire en root
-1. monter sur le raspberry (établir nfs ?)
-1. installer rsnapshot
-1. regler rsnapshot
-1. tester 
-1. fstab
-1. rebooter, tester
-1. regarder les tailles, les rangements
+** backup d'omv ailleurs...**
+
+# Backup des raspberry sur le nas
+
+Crée un share commun à tous les raspberry avec les backups des différents dossiers nécessaires.
+L'accès se fait via NFS et tous les raspberry écrivent au même endroit. Sans doute bof niveau sécu...
+Le backup se fait en PUSH (pas idéal niveau sécu tjrs) via NFS (le serveur doit être booté quand les raspi se lancent, là aussi c'est bof).
+Tous les jours, à une certaine heure, les raspi vont lancer leur backup différentiels.
 
 ## OMV
 
