@@ -76,7 +76,19 @@
          Nice=19
          IOSchedulingClass=3
          ExecStart=/usr/bin/rsnapshot %I
-1. 
+1. `sudo /etc/systemd/system/rsnapshot-daily.timer`
+
+         [Unit]
+         Description=rsnapshot daily backup
+
+         [Timer]
+         # 14:30 is the clock time when to start it
+         OnCalendar=14:30
+         Persistent=true
+         Unit=rsnapshot@daily.service
+
+         [Install]
+         WantedBy=timers.target
 
 
 
