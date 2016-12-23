@@ -11,7 +11,7 @@ Tous les jours, à une certaine heure, les raspi vont lancer leur backup différ
 
 ## OMV
 
-1. Créer un share : `path : data/bckp_rpi/` - si ça merde créer d'abord le dossier au bon endroit ( `/media/trucmuche/data/bckp_rpi` )
+1. Créer un share : `path : data/bckp_rpi/` - si ça merde créer d'abord le dossier au bon endroit ( `/media/trucmuche/data/bckp_rpi` )  
 1. privileges : R+W pour l'user principal
 1. ACL : R+W pour l'user principal, ajouter root et sudo (?)
 1. NFS, enable, ajouter le share, privileges : `subtree_check,secure,no_root_squash` pour autoriser root à écrire dessus
