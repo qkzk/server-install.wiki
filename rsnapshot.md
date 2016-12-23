@@ -16,7 +16,7 @@
 1. `sudo apt-get update`
 1. `sudo apt-get install rsnapshot`
 1. `sudo cp /etc/rsnapshot.conf /etc/rsnapshot.conf.default`
-1. `sudo mkdir /media/backup_nas
+1. `sudo mkdir /media/backup_nas`
 1. `sudo mount ipdunas:bckp_rpi /media/backup_nas`
 1. `sudo mkdir /media/backup_nas/rpiX`
 1. `sudo umount -a`
@@ -63,6 +63,20 @@
         backup  /home/          rpi1/
         backup  /etc/           rpi1/
         backup  /usr/local/     rpi1/
+
+1. `sudo rsnapshot configtest`
+1. `sudo rsnapshot -t daily`
+1. `sudo /etc/systemd/system/rsnapshot@.service`
+
+         [Unit]
+         Description=rsnapshot (%I) backup
+
+         [Service]
+         Type=oneshot
+         Nice=19
+         IOSchedulingClass=3
+         ExecStart=/usr/bin/rsnapshot %I
+1. 
 
 
 
