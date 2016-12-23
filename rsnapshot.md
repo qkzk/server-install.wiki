@@ -9,3 +9,68 @@
 1. fstab
 1. rebooter, tester
 1. regarder les tailles, les rangements
+
+## OMV
+## Raspberry
+
+1. `sudo apt-get update`
+1. `sudo apt-get install rsnapshot`
+1. `sudo cp /etc/rsnapshot.conf /etc/rsnapshot.conf.default`
+1. `sudo mkdir /media/backup_nas
+1. `sudo mount ipdunas:bckp_rpi /media/backup_nas`
+1. `sudo mkdir /media/backup_nas/rpiX`
+1. `sudo umount -a`
+1. `sudo nano /etc/fstab`
+
+    ajouter : 
+
+    `ipdunas:bckp_rpi    /media/backup_nas   nfs    rsize=8192,wsize=8192,timeo=14,intr`
+1. `sudo nano /etc/rsnapshot.conf`
+
+        ###########################
+        # SNAPSHOT ROOT DIRECTORY #
+        ###########################
+         
+        #snapshot_root  /var/cache/rsnapshot/  
+        snapshot_root   /media/backup_nas/rpiX/
+
+        ...
+
+        # Uncomment this to specify the path to rsnapshot-diff.
+        #
+        cmd_rsnapshot_diff      /usr/bin/rsnapshot-diff
+
+        ...
+
+        #########################################
+        #           BACKUP INTERVALS            #
+        # Must be unique and in ascending order #
+        # i.e. hourly, daily, weekly, etc.      #
+        #########################################
+
+        #retain         hourly  6
+        retain          daily   7
+        retain          weekly  4
+        #retain monthly 3
+
+        ...
+
+        ###############################
+        ### BACKUP POINTS / SCRIPTS ###
+        ###############################
+
+        # LOCALHOST
+        backup  /home/          rpi1/
+        backup  /etc/           rpi1/
+        backup  /usr/local/     rpi1/
+
+
+
+        
+
+
+
+
+
+
+
