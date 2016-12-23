@@ -25,8 +25,8 @@
     ajouter : 
 
     `ipdunas:bckp_rpi    /media/backup_nas   nfs    rsize=8192,wsize=8192,timeo=14,intr`
-1. `sudo nano /etc/rsnapshot.conf`
-    **attention les éléments sont séparés par des TAB, pas des espaces !**
+1. `sudo nano /etc/rsnapshot.conf`  
+    **attention les éléments sont séparés par des TAB, pas des espaces !**  
     sauvegarde tous les jours, l'horaire sera spécifié. Crée 7 sauvegardes, pendant 4 semaines. Et il roll dessus.
 
         ###########################
@@ -91,9 +91,9 @@
 
         [Install]
         WantedBy=timers.target
-1. `systemctl enable rsnapshot-daily.timer` l'ajouter aux services
-1. `systemctl start rsnapshot-daily.timer` le lancer
-1. `systemctl start rsnapshot@daily` lancement manuel, il devrait se lancer à l'heure spécifiée.
+1. `sudo systemctl enable rsnapshot-daily.timer` l'ajouter aux services
+1. `sudo systemctl start rsnapshot-daily.timer` le lancer
+1. `sudo systemctl start rsnapshot@daily` lancement manuel, il devrait se lancer à l'heure spécifiée.
 
 ## Sources
 [Arch Linux Wiki : rsnapshot](https://wiki.archlinux.org/index.php/Rsnapshot)
