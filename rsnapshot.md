@@ -73,7 +73,7 @@ Tous les jours, à une certaine heure, les raspi vont lancer leur backup différ
 
 1. `sudo rsnapshot configtest` test de la syntaxe
 1. `sudo rsnapshot -t daily` preview des actions
-1. `sudo /etc/systemd/system/rsnapshot@.service` pour créer le fichier de service
+1. `sudo nano /etc/systemd/system/rsnapshot@.service` pour créer le fichier de service
 
         [Unit]
         Description=rsnapshot (%I) backup
@@ -83,7 +83,7 @@ Tous les jours, à une certaine heure, les raspi vont lancer leur backup différ
         Nice=19
         IOSchedulingClass=3
         ExecStart=/usr/bin/rsnapshot %I
-1. `sudo /etc/systemd/system/rsnapshot-daily.timer` et son timer
+1. `sudo nano /etc/systemd/system/rsnapshot-daily.timer` et son timer
 
         [Unit]
         Description=rsnapshot daily backup
