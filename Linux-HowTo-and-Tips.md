@@ -42,3 +42,7 @@ You can do the following two tests to confirm apache has been removed:
 
 `which apache2` - should return a blank line
 `sudo service apache2 start` - should return apache2: unrecognized service
+
+
+## lancer des process au boot ou à intervalle régulier avec crontab
+[source](https://help.ubuntu.com/community/CronHowto)
