@@ -46,3 +46,7 @@ You can do the following two tests to confirm apache has been removed:
 
 ## lancer des process au boot ou à intervalle régulier avec crontab
 [source](https://help.ubuntu.com/community/CronHowto)
+
+## VNC : remote desktop
+* `$ sudo apt-get install tightvncserver`
+* [autostart vnc](http://askubuntu.com/questions/120973/how-do-i-start-vnc-server-on-boot)
