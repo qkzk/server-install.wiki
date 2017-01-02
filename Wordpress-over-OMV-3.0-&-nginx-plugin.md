@@ -113,11 +113,16 @@ _Attention chez **free** ces infos sont différentes, à tester, cf fichiers ré
 
 ## Changer automatiquement les URL wordpress 
 
+### Avec le script Search and Replace Database
 [tuto repris en entier](https://www.gregoirenoyelle.com/wordpress-migrer-site-script-interconnect-search-replace/)
 
-Le script à déplacer [/it](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)
-
+Le script à déplacer [/it](https://interconnectit.com/products/search-and-replace-for-wordpress-databases/)  
 Penser à lui donner les droits `chown -R www-data /migrer `
+
+### Directement dans la BDD
+1. Ouvrir le fichier `.sql` dans sublime text (l'éditeur le plus rapide avec des gros fichiers)  
+1. CTRL + H : remplacer `http://anciene.adresse` par `http://nouvelle.adresse`  
+1. compresser le fichier en .zip et l'importer dans phpMyAdmin.
 
 ## Problème : tous les liens redirigent vers le site d'origine... 
 
