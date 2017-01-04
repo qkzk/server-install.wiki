@@ -23,4 +23,5 @@
     * [[Linux HowTo and Tips|Linux-HowTo-and-Tips]]  
     * [[ZoneMinder|ZoneMinder]]  
     * [[Migrer Wordpress vers LAMP |Wordpress-:-localhost]]
+    * [[SCX-4500W : ethernet & wifi, laser printer & scanner|SCX-4500W]]
 * [[Sources et tutos|sources]]
