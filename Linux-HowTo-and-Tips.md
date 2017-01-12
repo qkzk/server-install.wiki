@@ -50,3 +50,7 @@ You can do the following two tests to confirm apache has been removed:
 ## VNC : remote desktop
 * `$ sudo apt-get install tightvncserver`
 * [autostart vnc](http://askubuntu.com/questions/120973/how-do-i-start-vnc-server-on-boot)
+
+## ssmtp & mail : envoyer des mails depuis la console
+* [install ssmtp](https://www.cyberciti.biz/tips/linux-use-gmail-as-a-smarthost.html) - utiliser un application password du compte google
+* `echo "message body : this is a test" | mail -s "Object" username@gmail.com`
