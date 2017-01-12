@@ -60,3 +60,4 @@ You can do the following two tests to confirm apache has been removed:
 **A déplacer : OMV le fait automatiquement et c'est une config pour le desktop**
 * [configurer clamav](https://www.howtoforge.com/tutorial/configure-clamav-to-scan-and-notify-virus-and-malware/)
 * editer le mail selon le format proposé plus haut pour le client par defaut de debian -- attention il ne semble pas gérer les fichiers attachés, il faut `cat`
+* [manuel clamav](https://github.com/vrtadmin/clamav-faq/blob/master/manual/clamdoc.pdf)
