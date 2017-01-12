@@ -52,5 +52,11 @@ You can do the following two tests to confirm apache has been removed:
 * [autostart vnc](http://askubuntu.com/questions/120973/how-do-i-start-vnc-server-on-boot)
 
 ## ssmtp & mail : envoyer des mails depuis la console
+**à déplacer : OMV le fait automatiquement, c'est une config desktop**
 * [install ssmtp](https://www.cyberciti.biz/tips/linux-use-gmail-as-a-smarthost.html) - utiliser un application password du compte google
 * `echo "message body : this is a test" | mail -s "Object" username@gmail.com`
+
+## clamav : linux antivirus
+**A déplacer : OMV le fait automatiquement et c'est une config pour le desktop**
+* [configurer clamav](https://www.howtoforge.com/tutorial/configure-clamav-to-scan-and-notify-virus-and-malware/)
+* editer le mail selon le format proposé plus haut pour le client par defaut de debian -- attention il ne semble pas gérer les fichiers attachés, il faut `cat`
