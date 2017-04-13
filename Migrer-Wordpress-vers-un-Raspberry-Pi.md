@@ -109,15 +109,16 @@ This will create a symbolic link named phpmyadmin in your document root.
 
 ## Edit NGINX defaut config file
 
-ajouter 
-    location /phpmyadmin {
-                   root /usr/share/;
-                   index index.php index.html index.htm;
-                   location ~ ^/phpmyadmin/(.+\.php)$ {
-                           try_files $uri =404;
-                           root /usr/share/;
-                           # fastcgi_pass 127.0.0.1:9000;
-                           fastcgi_pass unix:/var/run/php5-fpm.sock;
+ajouter
+
+    location /phpmyadmin {    
+                   root /usr/share/;    
+                   index index.php index.html index.htm;    
+                   location ~ ^/phpmyadmin/(.+\.php)$ {    
+                           try_files $uri =404;    
+                           root /usr/share/;    
+                           # fastcgi_pass 127.0.0.1:9000;    
+                           fastcgi_pass unix:/var/run/php5-fpm.sock;    
                            fastcgi_index index.php;
                            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
                            include /etc/nginx/fastcgi_params;
