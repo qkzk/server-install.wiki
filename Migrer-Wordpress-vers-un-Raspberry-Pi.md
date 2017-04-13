@@ -141,7 +141,7 @@ ajouter
 
 
 ## sources
-[how to rpi](https://howtoraspberrypi.com/install-nginx-raspbian-and-accelerate-your-raspberry-web-server/)
-[rpi](https://www.raspberrypi.org/documentation/remote-access/web-server/nginx.md)
-[kevin truc](https://kevindekoninck.com/raspberry-pi-install-nginx-mysql-php/)
-[phpmyadmin : bad gateway](https://askubuntu.com/questions/207957/php-fpm-nginx-phpmyadmin-502-bad-gateway)
+[how to rpi](https://howtoraspberrypi.com/install-nginx-raspbian-and-accelerate-your-raspberry-web-server/)  
+[rpi](https://www.raspberrypi.org/documentation/remote-access/web-server/nginx.md)  
+[kevin truc](https://kevindekoninck.com/raspberry-pi-install-nginx-mysql-php/)  
+[phpmyadmin : bad gateway](https://askubuntu.com/questions/207957/php-fpm-nginx-phpmyadmin-502-bad-gateway)  
