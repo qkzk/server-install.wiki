@@ -83,9 +83,16 @@ avec les autres alias, ajouter
     sudo apt-get upgrade  
     sudo apt-get install git  
 
-## Alias du desktop
+
+## Alias du desktop
 
 ajouter un alias ssh vers le numero de la machine
+
+## Hostname
+
+    sudo nano /etc/hosts
+
+ajouter le nom des machines, mettre à jour les autres machines avec le nom pour communiquer plus facilement
 
 Et je pense que c'est tout...
 
