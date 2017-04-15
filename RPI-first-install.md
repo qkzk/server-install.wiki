@@ -38,7 +38,7 @@ devrait s'updater auto, tester avec ifconfig wlan0 puis des pings locaux et inte
 sinon `sudo wpa_cli reconfigure` puis reboot
 
 ## ntp
-    `sudo apt-get install ntpdate`
+    sudo apt-get install ntpdate
 
 ## scripts
 
