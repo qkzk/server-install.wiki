@@ -26,4 +26,5 @@
     * [[Migrer Wordpress vers RPI |Migrer-Wordpress-vers-un-Raspberry-Pi]]
     * [[SCX-4500W : ethernet & wifi, laser printer & scanner|SCX-4500W]]
     * [[Resize Logical Volume|Resize-Logical-Volume]]
+    * [[Rpi First Install|RPI-first-install]]
 * [[Sources et tutos|sources]]
