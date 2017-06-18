@@ -5,7 +5,7 @@
 * WD NAS 3to
 
 # Setup
-**current setup**  
+**ancien setup**  
 baie 1 : vide  
 baie 2 : vide  
 baie 3 : vide  
@@ -14,9 +14,8 @@ lecteur optique : ssd
 usb interne : grub bootloader dirigé vers le ssd
 
 
-**prevision :**  
-baie 1 à 3 : 3to 1, 2 et 3  
-baie 4 : 4to  
+**current setup :**  
+baie 1 à 4 : 4x 3to WD raid
 lecteur optique : ssd  
 swap : 1 seule partition sur un des dd ou 4 partitions = 1 / dd 
 pas de swap sur ssd
