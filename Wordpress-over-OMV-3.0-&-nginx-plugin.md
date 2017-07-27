@@ -160,6 +160,21 @@ php-fpm ne prenait pas en compte la pool crée pour qkzk. Donc il ne le loadait 
 1. ???
 1. profit
 
+### Spécial pour une migration chez free.fr
+1. vider la bdd
+1. éditer les liens du fichier sql (http://trucmuche.free.fr)
+1. tenter de l'uploader. Si elle est refusée pour l'encodage utf8bmtruc : modifier l17:  
+
+    /*!40101 SET NAMES utf8 */;
+1. uploader la bdd, ça devrait passer
+1. uploader les fichiers sur le ftp
+1. ajouter htaccess  
+
+    &lt;IfDefine Free&gt;  
+    php56 1  
+    &lt;/IfDefine&gt;  
+1. éditer wp-config.php et uploader 
+
 ## Sources
 
 * [wiki debian wordpress](https://wiki.debian.org/WordPress)
