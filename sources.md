@@ -2,6 +2,7 @@
 
 ## Network
 * [openmaniak](https://openmaniak.com/index.php). Tutos sur la majorité des commandes réseau.
+* [ssh, scp et autre sans password avec RSA](https://alvinalexander.com/linux-unix/how-use-scp-without-password-backups-copy)
 
 
 # Q/R, lists etc.
