@@ -14,3 +14,8 @@ ajouter une option de reconnection auto, bloquer deluge si openvpn ne tourne pas
 
 # Etablir un serveur OpenVPN pour sécuriser les connections entrantes
 **to do**
+
+# Solution fin 2018 : Nordvpn
+
+Utilise soit un soft perso (qui semble encapsuler openvpn) soit une configuration particulière d'openpvn
+Dans tous les cas c'est assez robuste mais demande de rebooter après une mise à jour majeure. Pénible sur un nas...
