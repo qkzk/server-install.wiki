@@ -26,3 +26,13 @@ ajout des backups sur le serveur à duplicati via partage local
 ** todo ** 
 quelques trucs trouvés, reposent sur client/serveur (logique) mais semblent demander bcp d'install côté serveur et reposer sur les shadowcopy de windows (?)
 
+## Deux solutions que j'utilise quotidiennement
+
+* **urbackup** (backups en pull)
+* **syncthing** : dossier synchronisé entre différentes machines
+
+Les deux fonctionnent très bien.
+
+J'utilise urbackup pour backup tous mes cours et fichiers perso
+et synchthing pour synchroniser android studio entre les différentes machines
+
