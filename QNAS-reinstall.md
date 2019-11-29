@@ -18,6 +18,19 @@
 4. tester l'install en live après avoir retiré tous les disques
 5. reinstaller les disques de stockage en espérant n'avoir rien perdu...
 
+## Etat actuel
+
+### disques
+
+1. boot from usb avec super grub
+2. optical bay (ssd 256go avec l'os dont /home)
+3. lecteurs 3"5 : raid via OMV dans une pool
+
+### Séquence de boot
+
+1. boot from usb : super grub ---> boot vers optical disk
+2. boot from optical disk
+
 ## Questions
 
 1. quelle distro ?
