@@ -22,9 +22,9 @@
 
 1. quelle distro ?
 
-   * arch / manjaro
+   * arch / manjaro ------> rolling releases
    * debian ------> seul os supporté par OMV
-   * centos
+   * centos ------> plus compliqué que debian (d'apres les fanbois)
    * ???
 2. quels services sont nécessaires ?
    * nfs
