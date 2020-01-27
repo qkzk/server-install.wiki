@@ -94,3 +94,9 @@ md0 : active raid5 sdc[2] sda[0] sde[3] sdb[1]
 
 unused devices: <none>
 ~~~
+
+## Étapes suivantes
+
+1. laisser l'assemblage et prier pour que rien d'autre ne soit corrompu, bref que ça termine bien
+2. remplacer le disque 100/120€ selon les vendeurs, pas un super prix pour un disque qui a 3 ans +. Tout renouvelever va durer 1000 ans et coûter un bras, pas envisageable
+3. Pour le remplacer : `mdadm --remove ...`, démonter (pas se tromper wtf), remonter, `mdadm --add ...`, ???
