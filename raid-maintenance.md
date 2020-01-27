@@ -100,3 +100,17 @@ unused devices: <none>
 1. laisser l'assemblage et prier pour que rien d'autre ne soit corrompu, bref que ça termine bien
 2. remplacer le disque 100/120€ selon les vendeurs, pas un super prix pour un disque qui a 3 ans +. Tout renouvelever va durer 1000 ans et coûter un bras, pas envisageable
 3. Pour le remplacer : `mdadm --remove ...`, démonter (pas se tromper wtf), remonter, `mdadm --add ...`, ???
+
+## Et c'est un fail :
+
+~~~bash
+20:26 quentin@qnas ~ $ cat /proc/mdstat
+Personalities : [raid6] [raid5] [raid4] 
+md0 : active raid5 sdc[2](F) sda[0] sde[3] sdb[1]
+      8790405120 blocks super 1.2 level 5, 512k chunk, algorithm 2 [4/3] [UU_U]
+      bitmap: 20/22 pages [80KB], 65536KB chunk
+~~~
+
+On est revenu à la case départ... 
+
+Je vais donc racheter un disque dur
