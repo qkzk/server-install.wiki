@@ -3,6 +3,7 @@
 * [[Hardware|Hardware]]  
     * [[Installer le SSD sur le port sata ODD|SSD-ODD]]  
     * [[Raid|raid]]  
+    * [[raid maintenance|raid maintenance]]
 * [[Installation|Installation]]  
     * [[Installer Debian|Installer-Debian]]  
     * [[Installer OpenMediaVault 3.0|OpenMediaVault]]  
