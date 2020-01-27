@@ -1,0 +1,96 @@
+# Maintenance du raid
+## Réassemblage du raid suite à des erreurs
+
+Voici le message que j'ai reçu, envoyé par un des scripts d'OMV
+
+
+> This is an automatically generated mail message from mdadm
+running on qnas
+>
+> A DegradedArray event had been detected on md device /dev/md0.
+> Faithfully yours, etc.
+>
+> P.S. The /proc/mdstat file currently contains the following:
+> Personalities : [raid6] [raid5] [raid4]
+>
+> md0 : active (auto-read-only) raid5 sda[0] sde[3] sdb[1]
+>
+>      8790405120 blocks super 1.2 level 5, 512k chunk, algorithm 2 [4/3] [UU_U]
+>
+>      bitmap: 21/22 pages [84KB], 65536KB chunk
+>
+> unused devices: <none>
+
+
+Qu'est ce qu'il signifie ?
+
+Grosso modo, que le disque `/dev/sdc` est sorti du raid5. Les données ne sont pas perdues pour autant mais il y a surement un problème.
+
+**Qu'est ce que j'ai fait ?**
+
+J'ai lu de la doc, en particulier ces posts :
+
+* [degraded array event](https://www.saas-secure.com/online-services/degradedarray-event.html) : faut remplacer
+* [degraded event](https://serverfault.com/questions/481774/degradedarray-event-on-dev-md1) : on peut rebuild
+* [raid rebuild](https://forum.openmediavault.org/index.php/Thread/6367-RAID-5-Missing-need-help-for-rebuild/) : on peut parfois rebuild
+* [degraded event on dev/md0](https://www.debian-fr.org/t/raid-1-degradedarray-event-on-dev-md-0/59080)
+
+Ensuite j'ai tenté de voir ce qu'il était possible de voir sur les disques.
+
+* le disque /dev/sdc est présent.
+* d'après OMV (menus) il est présent, a des erreurs et n'est pas dans le raid
+* impossible de le réajouter via les menus
+* impossible de le re-add (`sudo mdadm --re-add /dev/md0 /dev/sdc`) parce que busy
+* j'ai réussi à l'enlever du raid `sudo mdadm --remove /dev/md0 /dev/sdc` mais pas à le réajouter `sudo mdadm --add /dev/md0 /dev/sdc` ça m'affichait une erreur sur la taille
+* d'après blockdev, ce disque avait une taille de 0
+
+Donc, étant bloqué, j'ai commencé à chercher un remplacement (120€ :( )
+
+et j'ai rebooté. 
+
+## Reboot
+
+Le serveur bip (le bios est lancé correctement et cherche à booter, ce qu'il refuse de faire car il y a des erreurs sur un des disques.
+
+Et il n'avançait plus. Le routeur voyait bien la machine mais aucune réponse à ssh ou ping.
+
+J'avais peur qu'il soit en train d'assembler tout seul (hautement improbable car j'avais viré le disque du raid mais sait-on jamais... et j'ai attendu le lendemain).
+
+## Forcer le reboot
+
+J'ai du brancher un clavier et un écran pour forcer le boot, il finit péniblement par booter et j'arrive sous debian.
+
+## Réassemblage
+
+Cette fois, ça fonctionne mieux :
+
+~~~bash
+$ sudo blockdev --report /dev/sdc
+RO    RA   SSZ   BSZ   StartSec            Size   Device
+rw   256   512  4096          0   3000592982016   /dev/sdc
+$ sudo blockdev --report /dev/sda
+RO    RA   SSZ   BSZ   StartSec            Size   Device
+rw   256   512  4096          0   3000592982016   /dev/sda
+~~~
+
+J'ai tenté de réassembler
+
+~~~
+$ sudo mdadm --add /dev/md0 /dev/sdc
+~~~
+
+Et pour l'instant ça assemble, très lentement...
+~~~
+
+## Quelques logs pour info
+
+~~~bash
+$ cat /proc/mdstat
+Personalities : [raid6] [raid5] [raid4] 
+md0 : active raid5 sdc[2] sda[0] sde[3] sdb[1]
+      8790405120 blocks super 1.2 level 5, 512k chunk, algorithm 2 [4/3] [UU_U]
+      [>....................]  recovery =  2.1% (63622784/2930135040) finish=44880.4min speed=1064K/sec
+      bitmap: 21/22 pages [84KB], 65536KB chunk
+
+unused devices: <none>
+~~~
