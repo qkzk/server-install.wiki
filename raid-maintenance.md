@@ -242,3 +242,21 @@ SMART support is: Enabled
 Pour remplacer ce disque 
 
 [formater un disque pour raid5](http://www.tjansson.dk/2013/12/replacing-a-failed-disk-in-a-mdadm-raid/)
+
+~~~bash
+# parted -a optimal /dev/sde 
+(parted) mklabel gpt
+(parted) mkpart primary 1 -1
+(parted) set 1 raid on                                                    
+(parted) print                                                                
+Model: ATA WDC WD30EFRX-68E (scsi)
+Disk /dev/sde: 3001GB
+Sector size (logical/physical): 512B/4096B
+Partition Table: gpt
+ 
+Number  Start   End     Size    File system  Name     Flags
+ 1      1049kB  3001GB  3001GB               primary  raid
+ 
+(parted) quit                                                             
+Information: You may need to update /etc/fstab.
+~~~
