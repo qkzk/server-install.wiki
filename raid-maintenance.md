@@ -236,3 +236,9 @@ Local Time is:    Tue Jan 28 18:41:30 2020 CET
 SMART support is: Available - device has SMART capability.
 SMART support is: Enabled
 ~~~
+
+**En comparant les numéros de série j'ai eu confirmation :  c'est bien le 3eme disque qui est foireux et je l'ai démonté**
+
+Pour remplacer ce disque 
+
+[formater un disque pour raid5](http://www.tjansson.dk/2013/12/replacing-a-failed-disk-in-a-mdadm-raid/)
