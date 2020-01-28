@@ -158,3 +158,81 @@ On est revenu à la case départ...
 
 * [démontage complet anand tech](https://www.youtube.com/watch?v=-nWmb2GdqHc), on voit tout
 * [ajouter des disques, autre vue](https://www.youtube.com/watch?v=dJ2jyFBY-C8) moins complet
+
+3. Qui est qui ?
+
+~~~bash
+$ sudo smartctl /dev/sda
+smartctl 6.4 2014-10-07 r4002 [x86_64-linux-3.16.0-4-amd64] (local build)
+Copyright (C) 2002-14, Bruce Allen, Christian Franke, www.smartmontools.org
+
+=== START OF INFORMATION SECTION ===
+Model Family:     Western Digital Red
+Device Model:     WDC WD30EFRX-68EUZN0
+Serial Number:    WD-WCC4N3LHTSCZ
+LU WWN Device Id: 5 0014ee 2b87b6f7c
+Firmware Version: 82.00A82
+User Capacity:    3,000,592,982,016 bytes [3.00 TB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    5400 rpm
+Device is:        In smartctl database [for details use: -P show]
+ATA Version is:   ACS-2 (minor revision not indicated)
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 6.0 Gb/s)
+Local Time is:    Tue Jan 28 18:40:39 2020 CET
+SMART support is: Available - device has SMART capability.
+SMART support is: Enabled
+
+$ sudo smartctl /dev/sdb
+=== START OF INFORMATION SECTION ===
+Model Family:     Western Digital Red
+Device Model:     WDC WD30EFRX-68EUZN0
+Serial Number:    WD-WCC4N3LHT3D8
+LU WWN Device Id: 5 0014ee 26325d416
+Firmware Version: 82.00A82
+User Capacity:    3,000,592,982,016 bytes [3.00 TB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    5400 rpm
+Device is:        In smartctl database [for details use: -P show]
+ATA Version is:   ACS-2 (minor revision not indicated)
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 6.0 Gb/s)
+Local Time is:    Tue Jan 28 18:41:05 2020 CET
+SMART support is: Available - device has SMART capability.
+SMART support is: Enabled
+
+$ sudo smartctl /dev/sdc
+smartctl 6.4 2014-10-07 r4002 [x86_64-linux-3.16.0-4-amd64] (local build)
+Copyright (C) 2002-14, Bruce Allen, Christian Franke, www.smartmontools.org
+
+=== START OF INFORMATION SECTION ===
+Model Family:     Western Digital Red
+Device Model:     WDC WD30EFRX-68EUZN0
+Serial Number:    WD-WCC4N3HS6VK6
+LU WWN Device Id: 5 0014ee 20dd09e6b
+Firmware Version: 82.00A82
+User Capacity:    3,000,592,982,016 bytes [3.00 TB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    5400 rpm
+Device is:        In smartctl database [for details use: -P show]
+ATA Version is:   ACS-2 (minor revision not indicated)
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 3.0 Gb/s)
+Local Time is:    Tue Jan 28 18:39:31 2020 CET
+SMART support is: Available - device has SMART capability.
+SMART support is: Enabled
+
+$ sudo smartctl /dev/sdd
+=== START OF INFORMATION SECTION ===
+Model Family:     Western Digital Red
+Device Model:     WDC WD30EFRX-68EUZN0
+Serial Number:    WD-WCC4N0FVSTDL
+LU WWN Device Id: 5 0014ee 2b7f303fe
+Firmware Version: 82.00A82
+User Capacity:    3,000,592,982,016 bytes [3.00 TB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    5400 rpm
+Device is:        In smartctl database [for details use: -P show]
+ATA Version is:   ACS-2 (minor revision not indicated)
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 3.0 Gb/s)
+Local Time is:    Tue Jan 28 18:41:30 2020 CET
+SMART support is: Available - device has SMART capability.
+SMART support is: Enabled
+~~~
