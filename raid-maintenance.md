@@ -113,4 +113,48 @@ md0 : active raid5 sdc[2](F) sda[0] sde[3] sdb[1]
 
 On est revenu à la case départ... 
 
-Je vais donc racheter un disque dur
+* Je vais donc racheter un disque dur
+* j'ai acheté un disque dur, le même que les autres, à 99€ sur cdiscount. Bonne idée ? pas sûr.
+
+## Installer un nouveau disque.
+
+1. enlever de la config du raid avec `mdadm --remove /dev/md0 /dev/sdc`
+2. enlever le disque physique, monter le nouveau
+3. vérifier qu'il est bien dans `/dev/sdc`
+3. ajouter avec `mdadm --add /dev/md0 /dev/sdc`
+4. ???
+
+### En détail
+
+1. vérifier qui est qui avant de démonter...
+
+~~~bash
+   mdadm --detail-platform
+~~~
+
+~~~
+ Platform : Intel(R) Matrix Storage Manager
+         Version : 8.9.0.1023
+     RAID Levels : raid0 raid1 raid10 raid5
+     Chunk Sizes : 4k 8k 16k 32k 64k 128k
+       Max Disks : 6
+     Max Volumes : 2
+  I/O Controller : /sys/devices/pci0000:00/0000:00:1f.2
+           Port0 : /dev/sda (3MT0585Z)
+           Port1 : - non-disk device (ATAPI DVD D  DH16D4S) -
+           Port2 : /dev/sdb (WD-WCANK2850263)
+           Port3 : /dev/sdc (3MT005ML)
+           Port4 : /dev/sdd (WD-WCANK2850441)
+           Port5 : /dev/sde (WD-WCANK2852905)
+           Port6 : - no device attached –
+~~~
+
+* je pense avoir étiqueté quelque chose en 2016 mais est-ce bien certain ?
+* tant qu'on ne change pas le contrôleur sata, `/dev/sda` reste le premier etc.
+* état actuel`mdadm --detail --scan`
+* ancienne config  dans `/etc/mdadm.conf` ou `/etc/mdadm/mdadm.conf`
+
+2. revoir le montage physique, essayer de pas péter les clips plastique
+
+* [démontage complet anand tech](https://www.youtube.com/watch?v=-nWmb2GdqHc), on voit tout
+* [ajouter des disques, autre vue](https://www.youtube.com/watch?v=dJ2jyFBY-C8) moins complet
