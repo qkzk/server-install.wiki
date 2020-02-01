@@ -260,3 +260,30 @@ Number  Start   End     Size    File system  Name     Flags
 (parted) quit                                                             
 Information: You may need to update /etc/fstab.
 ~~~
+
+## Étape suivante
+
+Remonter le disque, rebooter (il cherche encore l'ancien, il me semble)
+
+
+Vérifier le numéro de série avec 
+
+~~~
+$ sudo smartctl --all /etc/sdc
+~~~
+
+
+Et simplement l'ajouter au raid avec :
+
+~~~bash
+$ sudo mdadm --add /etc/md0 /etc/sdc
+/etc/sdc added to the raid # ou message du genre
+~~~
+
+Le raid l'ajoute immédiatement et commence sa reconstruction
+
+Suivre l'avancée :
+
+~~~
+cat /proc/mdadm
+~~~
