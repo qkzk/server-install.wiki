@@ -310,7 +310,7 @@ unused devices: <none>
    sudo smartctl -t short /dev/sda
    ~~~
 
-* selftest long (2 mins)
+* selftest long (2 heures)
 
    ~~~bash
    sudo smartctl -t long /dev/sda
