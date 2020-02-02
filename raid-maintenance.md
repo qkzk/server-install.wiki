@@ -301,3 +301,23 @@ md0 : active raid5 sdc[4] sda[0] sdd[3] sdb[1]
 
 unused devices: <none>
 ~~~
+
+### diagnostics
+
+* selftest court (2 mins)
+
+   ~~~bash
+   sudo smartctl -t short /dev/sda
+   ~~~
+
+* selftest long (2 mins)
+
+   ~~~bash
+   sudo smartctl -t long /dev/sda
+   ~~~
+
+* résultats
+
+   ~~~bash
+   smartctl -l selftest /dev/sdb
+   ~~~
