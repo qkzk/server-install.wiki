@@ -239,7 +239,7 @@ SMART support is: Enabled
 
 **En comparant les numéros de série j'ai eu confirmation :  c'est bien le 3eme disque qui est foireux et je l'ai démonté**
 
-Pour remplacer ce disque 
+Selon la configuration du raid il faut parfois formater le disque. Chez moi c'est inutile.
 
 [formater un disque pour raid5](http://www.tjansson.dk/2013/12/replacing-a-failed-disk-in-a-mdadm-raid/)
 
@@ -321,3 +321,7 @@ unused devices: <none>
    ~~~bash
    smartctl -l selftest /dev/sda
    ~~~
+
+* bilan : aucune erreur détectée sur les 4 disques par le test court
+  
+  Je ferai des tests longs une fois le NAS remis en place
