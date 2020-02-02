@@ -287,3 +287,17 @@ Suivre l'avancée :
 ~~~
 cat /proc/mdadm
 ~~~
+
+## Premier bilan
+
+18h de réassemblage
+
+~~~
+$ cat /proc/mdstat
+Personalities : [raid6] [raid5] [raid4] 
+md0 : active raid5 sdc[4] sda[0] sdd[3] sdb[1]
+      8790405120 blocks super 1.2 level 5, 512k chunk, algorithm 2 [4/4] [UUUU]
+      bitmap: 2/22 pages [8KB], 65536KB chunk
+
+unused devices: <none>
+~~~
