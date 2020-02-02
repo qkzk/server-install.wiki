@@ -319,5 +319,5 @@ unused devices: <none>
 * résultats
 
    ~~~bash
-   smartctl -l selftest /dev/sdb
+   smartctl -l selftest /dev/sda
    ~~~
