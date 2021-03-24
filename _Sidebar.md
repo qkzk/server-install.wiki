@@ -4,6 +4,7 @@
     * [[Installer le SSD sur le port sata ODD|SSD-ODD]]  
     * [[Raid|raid]]  
     * [[raid maintenance|raid maintenance]]
+    * [[grub créer une clé live accepté par le boot...|grub-créer-une-clé-live-accepté-par-le-boot...]]
 * [[Installation|Installation]]  
     * [[Installer Debian|Installer-Debian]]  
     * [[Installer OpenMediaVault 3.0|OpenMediaVault]]  
